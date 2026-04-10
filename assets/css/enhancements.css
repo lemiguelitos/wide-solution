@@ -1,0 +1,1110 @@
+/* ═══════════════════════════════════════════════════════════════
+   WIDE SOLUTION — ENHANCEMENTS CSS
+   Modernisation visuelle, carousel partenaires, bouton flottant
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────
+   1. SURCHARGES DE COULEURS & EFFETS GLOBAUX
+───────────────────────────────────────────────────── */
+:root {
+    --cyan:        #2ECC52;
+    --cyan-dim:    rgba(46, 204, 82, 0.13);
+    --cyan-glow:   rgba(46, 204, 82, 0.28);
+    --border:      rgba(46, 204, 82, 0.12);
+    --border-h:    rgba(46, 204, 82, 0.40);
+    --btn-bg:      #18863a;
+    --btn-bg-hover:#2ECC52;
+    --accent:      #00e5ff;          /* cyan électrique pour accents */
+    --accent-dim:  rgba(0,229,255,0.08);
+    --gold:        #f5c842;          /* urgence/badge */
+    --transition:  all .32s cubic-bezier(.25,.8,.25,1);
+}
+
+/* Grille de fond améliorée avec lueur centrale */
+body::before {
+    background-image:
+        linear-gradient(rgba(46, 204, 82, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46, 204, 82, .025) 1px, transparent 1px);
+    background-size: 55px 55px;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(46,204,82,.04) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ─────────────────────────────────────────────────────
+   2. NAVBAR AMÉLIORÉE
+───────────────────────────────────────────────────── */
+.navbar-cta {
+    background: var(--cyan);
+    box-shadow: 0 0 18px rgba(46,204,82,.25);
+    transition: var(--transition);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    font-size: .78rem;
+}
+
+.navbar-cta:hover {
+    background: #fff;
+    color: #0a1a0e;
+    box-shadow: 0 0 28px rgba(46,204,82,.5);
+}
+
+/* Badge urgence dans navbar */
+.navbar-urgency {
+    display: none;
+}
+@media (min-width: 880px) {
+    .navbar-urgency {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-size: var(--fs-xs);
+        color: var(--gold);
+        letter-spacing: .08em;
+        margin-right: .5rem;
+        font-weight: 600;
+    }
+    .navbar-urgency::before {
+        content: '';
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        animation: pulse 2s infinite;
+        flex-shrink: 0;
+    }
+}
+
+/* ─────────────────────────────────────────────────────
+   3. PAGE BANNER — PLUS DYNAMIQUE
+───────────────────────────────────────────────────── */
+.page-banner {
+    background: linear-gradient(180deg, #040e07 0%, var(--bg-1) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Particules décoratives */
+.page-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        var(--cyan) 30%,
+        var(--accent) 50%,
+        var(--cyan) 70%,
+        transparent 100%);
+    opacity: .55;
+}
+
+.page-banner .section-title {
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+}
+
+/* ─────────────────────────────────────────────────────
+   4. CARDS — GLASSMORPHISME & GRADIENT BORDER
+───────────────────────────────────────────────────── */
+.services-card,
+.value-card,
+.sfc,
+.team-card,
+.stat-card {
+    position: relative;
+    background: rgba(11, 26, 16, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* Gradient border animé au hover */
+.services-card::after,
+.sfc::after,
+.value-card::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--r) + 1px);
+    background: linear-gradient(135deg, var(--cyan), var(--accent), var(--cyan));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity .4s;
+}
+
+.services-card:hover::after,
+.sfc:hover::after,
+.value-card:hover::after {
+    opacity: .25;
+}
+
+/* Icons de services — refonte */
+.services-card-icon {
+    background: linear-gradient(135deg, rgba(46,204,82,.15), rgba(0,229,255,.08));
+    border-color: rgba(46,204,82,.25);
+    box-shadow: 0 0 20px rgba(46,204,82,.08);
+    transition: var(--transition);
+}
+
+.services-card:hover .services-card-icon {
+    background: linear-gradient(135deg, rgba(46,204,82,.25), rgba(0,229,255,.15));
+    box-shadow: 0 0 32px rgba(46,204,82,.2);
+    transform: scale(1.1) rotate(-3deg);
+}
+
+/* ─────────────────────────────────────────────────────
+   5. CTA BAND — URGENCE & GRADIENT ANIMÉ
+───────────────────────────────────────────────────── */
+.cta-band {
+    background: linear-gradient(135deg, #051a0c 0%, #092814 40%, #041408 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(46,204,82,.06), transparent),
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,229,255,.04), transparent);
+    pointer-events: none;
+}
+
+/* Ligne lumineuse top */
+.cta-band::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--accent), var(--cyan), transparent);
+    animation: shimmerLine 4s ease-in-out infinite;
+}
+
+@keyframes shimmerLine {
+    0%, 100% { opacity: .4; }
+    50% { opacity: .9; }
+}
+
+.cta-band-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+/* Badge urgence dans CTA */
+.cta-urgency-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem 1rem;
+    background: rgba(245, 200, 66, .12);
+    border: 1px solid rgba(245, 200, 66, .3);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}
+
+.cta-urgency-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+}
+
+/* ─────────────────────────────────────────────────────
+   6. SECTION PARTENAIRES — CAROUSEL INFINI
+───────────────────────────────────────────────────── */
+.partners {
+    padding: 5rem 0;
+    background: var(--bg-1);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+}
+
+.partners-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.partners-header .section-label {
+    justify-content: center;
+}
+
+.partners-header .section-title {
+    font-size: var(--fs-2xl);
+}
+
+/* Dégradés latéraux pour l'effet de fondu */
+.partners-fade-left,
+.partners-fade-right {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 160px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.partners-fade-left  { left:  0; background: linear-gradient(to right, var(--bg-1), transparent); }
+.partners-fade-right { right: 0; background: linear-gradient(to left,  var(--bg-1), transparent); }
+
+.partners-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto 1rem;
+    max-width: 360px;
+}
+
+.partners-controls .partners-btn {
+    min-width: 56px;
+}
+
+.partners-btn {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-2));
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.partners-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    border-color: var(--cyan);
+    color: var(--bg-0);
+    background: linear-gradient(135deg, var(--cyan), var(--accent));
+}
+
+.partners-btn:focus {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.partners-carousel-outer {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+
+/* Piste qui défile */
+.partners-track {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    width: max-content;
+    animation: partnerScroll 60s linear infinite;
+    will-change: transform;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.partners-track:hover {
+    animation-play-state: paused;
+}
+
+.partners-track.manual {
+    animation: none;
+}
+
+@keyframes partnerScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Carte partenaire */
+.partner-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    width: 220px;
+    height: 100px;
+    max-width: 220px;
+    max-height: 100px;
+    flex-shrink: 0;
+    text-decoration: none;
+    transition: border-color .35s, box-shadow .35s, transform .35s, filter .35s;
+    filter: grayscale(.5) brightness(.7);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine effect au hover */
+.partner-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
+    transform: skewX(-20deg);
+    transition: left .5s;
+}
+
+.partner-item:hover::before {
+    left: 140%;
+}
+
+.partner-item:hover {
+    border-color: var(--border-h);
+    box-shadow: 0 10px 32px rgba(46,204,82,.18), 0 0 0 1px rgba(46,204,82,.15);
+    transform: translateY(-4px);
+    filter: grayscale(0) brightness(1);
+}
+
+.partner-item.active {
+    border-color: var(--cyan);
+    box-shadow: 0 18px 42px rgba(46,204,82,.25), 0 0 0 1px rgba(46,204,82,.18);
+    transform: translateY(-6px) scale(1.04);
+    filter: grayscale(0) brightness(1);
+}
+
+.partner-item img {
+    max-height: 100%;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    /* Fallback si image manquante */
+}
+
+.partner-item img[src=""],
+.partner-item img:not([src]) {
+    display: none;
+}
+
+.partner-fallback-name {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: .8rem;
+    color: var(--text-muted);
+    letter-spacing: .08em;
+    text-align: center;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+/* Quand l'image ne se charge pas, affiche uniquement le nom */
+.partner-item.img-error img      { display: none; }
+.partner-item.img-error .partner-fallback-name { color: var(--text); font-size: var(--fs-sm); }
+
+/* Indicateurs du carrousel */
+
+.partners-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(.25,.8,.25,1);
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.partners-dot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cyan), var(--accent));
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1);
+}
+
+.partners-dot:hover {
+    border-color: var(--cyan);
+    transform: scale(1.15);
+    box-shadow: 0 0 12px rgba(46,204,82,.3);
+}
+
+.partners-dot.active {
+    border-color: var(--cyan);
+    transform: scale(1.2);
+    box-shadow: 0 0 16px rgba(46,204,82,.5);
+}
+
+.partners-dot.active::before {
+    transform: scale(1);
+}
+
+.partners-dot:focus {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+
+    .partners-dot {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .partners-track {
+        gap: 1.2rem;
+    }
+    
+    .partner-item {
+        max-width: 180px;
+        max-height: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .partners-dot {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .partners-track {
+        gap: 1rem;
+    }
+    
+    .partner-item {
+        max-width: 160px;
+        max-height: 70px;
+    }
+}
+
+/* ─────────────────────────────────────────────────────
+   7. BOUTON FLOTTANT WHATSAPP
+───────────────────────────────────────────────────── */
+.float-whatsapp {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.3rem;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .05rem .6rem;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    font-family: var(--font);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(37, 211, 102, .45);
+    animation: floatBtnIn .8s .5s var(--ease) both;
+    transition: transform .3s var(--ease), box-shadow .3s, background .3s;
+    border: 2px solid rgba(255,255,255,.2);
+}
+
+.float-whatsapp i {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.float-whatsapp span {
+    white-space: nowrap;
+}
+
+.float-whatsapp:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 14px 38px rgba(37, 211, 102, .6);
+    background: #1ebe5c;
+    color: #fff;
+}
+
+/* Pulse ring */
+.float-whatsapp::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50px;
+    border: 2px solid rgba(37, 211, 102, .4);
+    animation: waPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes waPulse {
+    0%, 100% { transform: scale(1); opacity: .5; }
+    50% { transform: scale(1.08); opacity: 0; }
+}
+
+@keyframes floatBtnIn {
+    from { opacity: 0; transform: translateY(30px) scale(.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Sur mobile : icône seule, label caché */
+@media (max-width: 576px) {
+    .float-whatsapp span { display: none; }
+    .float-whatsapp {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        justify-content: center;
+        padding: 0;
+    }
+}
+
+/* ─────────────────────────────────────────────────────
+   8. BANDEAU URGENCE — barre sticky sous navbar
+───────────────────────────────────────────────────── */
+.urgency-bar {
+    position: absolute; 
+    left: 0;
+    right: 0;
+    z-index: 1999;
+    border-bottom: px solid rgba(46,204,82,.2);
+    padding: .55rem 0;
+    text-align: center;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    letter-spacing: .08em;
+    
+}
+
+@media screen and (max-width : 750px) {
+
+    .urgency-bar{
+        display: none;
+    }
+    
+    
+}
+
+.urgency-bar strong {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.urgency-bar a {
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.urgency-bar a:hover {
+    color: #fff;
+}
+
+/* ─────────────────────────────────────────────────────
+   9. STAT CARDS — PLUS DRAMATIQUES
+───────────────────────────────────────────────────── */
+.stat-card {
+    background: linear-gradient(135deg, rgba(11,26,16,.9) 0%, rgba(14,32,20,.6) 100%);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgba(46,204,82,.1);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    border-color: var(--border-h);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.3), 0 0 30px var(--cyan-glow);
+}
+
+.stat-number {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    background: linear-gradient(135deg, var(--cyan), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-suffix {
+    background: linear-gradient(135deg, var(--cyan), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: var(--fs-base);
+}
+
+/* ─────────────────────────────────────────────────────
+   10. PROCESS STEPS — CONNECTEUR LUMINEUX
+───────────────────────────────────────────────────── */
+.process-step-num {
+    background: linear-gradient(135deg, var(--bg-0) 0%, var(--bg-3) 100%);
+    box-shadow: 0 0 24px rgba(46,204,82,.2), inset 0 1px 0 rgba(255,255,255,.05);
+    transition: var(--transition);
+}
+
+.process-step:hover .process-step-num {
+    box-shadow: 0 0 36px rgba(46,204,82,.4);
+    transform: scale(1.12);
+}
+
+/* ─────────────────────────────────────────────────────
+   11. FORMULAIRE — INTERACTIONS AMÉLIORÉES
+───────────────────────────────────────────────────── */
+.form-control:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(46,204,82,.12), 0 2px 12px rgba(46,204,82,.08);
+    background: rgba(14, 32, 20, .9);
+}
+
+.form-submit {
+    background: linear-gradient(135deg, var(--cyan) 0%, #22a844 100%);
+    font-size: var(--fs-base);
+    letter-spacing: .06em;
+    box-shadow: 0 4px 20px rgba(46,204,82,.25);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.form-submit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.1) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.form-submit:hover::after { opacity: 1; }
+
+.form-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(46,204,82,.4);
+    background: linear-gradient(135deg, #38e060 0%, var(--cyan) 100%);
+}
+
+/* ─────────────────────────────────────────────────────
+   12. FOOTER — AMÉLIORATIONS
+───────────────────────────────────────────────────── */
+.footer {
+    background: #040e07;
+}
+
+.footer-col-title::after {
+    background: linear-gradient(90deg, var(--cyan), var(--accent));
+    width: 36px;
+    height: 2px;
+}
+
+.footer-social:hover {
+    background: rgba(46,204,82,.2);
+    box-shadow: 0 0 16px rgba(46,204,82,.25);
+    color: var(--cyan);
+}
+
+.footer-bottom {
+    background: rgba(0,0,0,.2);
+    padding: 1.2rem 1.5rem;
+    border-radius: 0;
+    margin: 0 -1.5rem;
+}
+
+/* ─────────────────────────────────────────────────────
+   13. BOUTONS — RAFFINEMENTS
+───────────────────────────────────────────────────── */
+.btn-cyan {
+    background: linear-gradient(135deg, var(--cyan), #22a844);
+    box-shadow: 0 4px 20px rgba(46,204,82,.3);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cyan::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.15) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.btn-cyan:hover::after { opacity: 1; }
+
+.btn-cyan:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(46,204,82,.5);
+    background: linear-gradient(135deg, #38e060, var(--cyan));
+}
+
+.btn-outline {
+    border-color: rgba(46,204,82,.3);
+    transition: var(--transition);
+}
+
+.btn-outline:hover {
+    background: rgba(46,204,82,.08);
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(46,204,82,.15);
+}
+
+/* ─────────────────────────────────────────────────────
+   14. CONTACT — URGENCE & CONFIANCE
+───────────────────────────────────────────────────── */
+.contact-trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 0 0;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.contact-trust-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.contact-trust-item i {
+    color: var(--cyan);
+    font-size: 1rem;
+}
+
+/* ─────────────────────────────────────────────────────
+   15. GLOW LINE ANIMÉE
+───────────────────────────────────────────────────── */
+.glow-line {
+    background: linear-gradient(90deg, var(--cyan), var(--accent), transparent);
+    animation: glowShift 3s ease-in-out infinite;
+}
+
+@keyframes glowShift {
+    0%, 100% { opacity: .8; width: 55px; }
+    50% { opacity: 1; width: 90px; }
+}
+
+/* ─────────────────────────────────────────────────────
+   16. SECTION ABOUT — IMAGE AVEC CADRE LUMINEUX
+───────────────────────────────────────────────────── */
+.about-story-img {
+    position: relative;
+    box-shadow: 0 0 60px rgba(46,204,82,.1), 0 20px 60px rgba(0,0,0,.4);
+    transition: box-shadow .4s;
+}
+
+.reveal-l.visible .about-story-img,
+.about-story-img:hover {
+    box-shadow: 0 0 80px rgba(46,204,82,.18), 0 20px 60px rgba(0,0,0,.5);
+}
+
+/* ─────────────────────────────────────────────────────
+   17. SERVICES FULL — SFC CARDS AMÉLIORÉES
+───────────────────────────────────────────────────── */
+.sfc-icon {
+    background: linear-gradient(135deg, rgba(46,204,82,.15), rgba(0,229,255,.06));
+    border-color: rgba(46,204,82,.2);
+    transition: var(--transition);
+}
+
+.sfc:hover .sfc-icon {
+    background: linear-gradient(135deg, rgba(46,204,82,.25), rgba(0,229,255,.12));
+    box-shadow: 0 0 28px rgba(46,204,82,.2);
+    transform: scale(1.1) rotate(-4deg);
+}
+
+/* Badge "populaire" sur une carte */
+.sfc-badge {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    padding: .3rem .8rem;
+    background: linear-gradient(135deg, rgba(46,204,82,.2), rgba(0,229,255,.1));
+    border: 1px solid rgba(46,204,82,.35);
+    border-radius: 20px;
+    font-size: .68rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+/* ─────────────────────────────────────────────────────
+   18. MAP PLACEHOLDER — OMBRE
+───────────────────────────────────────────────────── */
+.map-placeholder {
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    border-color: rgba(46,204,82,.15);
+    overflow: hidden;
+    border-radius: var(--r);
+}
+
+/* ─────────────────────────────────────────────────────
+   19. FAQ — DESIGN RAFFINÉ
+───────────────────────────────────────────────────── */
+.faq-question {
+    transition: color .3s, background .3s;
+}
+
+.faq-question:hover {
+    background: rgba(46,204,82,.03);
+}
+
+.faq-item.open {
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+}
+
+/* ─────────────────────────────────────────────────────
+   20. SCROLL-TO-TOP (optionnel)
+───────────────────────────────────────────────────── */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 6rem;
+    right: 2rem;
+    z-index: 9997;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    font-size: 1.1rem;
+    transition: var(--transition);
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+.scroll-top-btn.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.scroll-top-btn:hover {
+    background: var(--cyan-dim);
+    border-color: var(--border-h);
+    box-shadow: 0 8px 24px rgba(46,204,82,.2);
+    transform: translateY(-3px);
+}
+
+.scroll-top-btn i{
+    animation: scroll-up 3s infinite;
+}
+
+
+/* Animate scrool icon */
+
+@keyframes scroll-up {
+    0%{
+        transform: translateY(1rem);
+        opacity: 0;
+    }
+    50%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(-0.6rem);
+        opacity: 0;
+    }
+    
+}
+
+/* Responsive mobile pour le bouton scroll */
+@media (max-width: 576px) {
+    .scroll-top-btn {
+        bottom: 6rem;
+        right: 1rem;
+    }
+    .float-whatsapp {
+        bottom: 1.2rem;
+        right: 1.2rem;
+    }
+}
+
+/* ─────────────────────────────────────────────────────
+   Page Équipement — grille catalogue (photos locales)
+───────────────────────────────────────────────────── */
+.equipment-section {
+    position: relative;
+    z-index: 1;
+}
+
+.equipment-note {
+    font-size: var(--fs-sm, 0.875rem);
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0 0 2rem;
+    max-width: 46rem;
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.equipment-note i {
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+}
+
+.equipment-note-code {
+    font-size: 0.82em;
+    color: var(--cyan);
+    font-family: ui-monospace, monospace;
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.75rem;
+}
+
+.equipment-card {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, rgba(12, 24, 18, 0.92), rgba(8, 18, 14, 0.98));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.equipment-card:hover {
+    border-color: var(--border-h);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(46, 204, 82, 0.08);
+    transform: translateY(-4px);
+}
+
+.equipment-card__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.equipment-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s ease;
+}
+
+.equipment-card:hover .equipment-card__media img {
+    transform: scale(1.04);
+}
+
+.equipment-card__body {
+    padding: 1.25rem 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.65rem;
+}
+
+.equipment-card__title {
+    font-family: "Space Grotesk", var(--font-heading, system-ui), sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.equipment-card__price {
+    margin: 0.15rem 0 0;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.equipment-card__price strong {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.equipment-card__cta {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    gap: 0.45rem;
+}
+
+/* Accueil — produits vedette */
+.home-products-spotlight-intro {
+    margin-top: 0.75rem;
+    max-width: 36rem;
+}
+
+.home-products-spotlight .services-preview-head {
+    margin-bottom: 2.25rem;
+}
+
+.equipment-grid--home-spotlight {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+@media (min-width: 900px) {
+    .equipment-grid--home-spotlight {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.equipment-card--home .equipment-card__catalog-link {
+    margin-top: 0.35rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.home-products-spotlight-cta {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
+.home-products-spotlight-cta .btn {
+    gap: 0.5rem;
+}
+
+/* Pôles (à propos) — icône à la place du portrait */
+.team-card-img--pole {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cyan-dim);
+    border-color: var(--border-h);
+    flex-shrink: 0;
+}
+
+.team-card-img--pole i {
+    font-size: 2.35rem;
+    color: var(--cyan);
+    line-height: 1;
+}
+
+.team-card-pole-desc {
+    margin: 0;
+    font-size: var(--fs-sm, 0.875rem);
+    color: var(--text-muted);
+    line-height: 1.65;
+    text-align: center;
+    max-width: 22rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
